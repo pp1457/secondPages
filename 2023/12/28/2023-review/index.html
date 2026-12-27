@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- title -->
+<!-- keywords -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="author" content="Paul_Liao">
+    <meta name="renderer" content="webkit">
+    <meta name="copyright" content="Paul_Liao">
+        <meta name="keywords" content="secondPages,Paul_Liao_1457">
+    <meta name="description" content="Paul_Liao's secondPages">
+    <meta name="description" content="今年真的發生了好多事">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2023 年度回顧">
+<meta property="og:url" content="https://pp1457.github.io/secondPages/2023/12/28/2023-review/index.html">
+<meta property="og:site_name" content="secondPages">
+<meta property="og:description" content="今年真的發生了好多事">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2023-12-28T13:49:35.000Z">
+<meta property="article:modified_time" content="2026-12-27T03:44:59.758Z">
+<meta property="article:author" content="Paul_Liao">
+<meta property="article:tag" content="secondPages,Paul_Liao_1457">
+<meta name="twitter:card" content="summary">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <link rel="icon" href="/secondPages/avatar/AC.png">
+    <title>2023 年度回顧 · secondPages</title>
+    <!-- /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+/* This file is meant as a standalone workflow for
+- testing support for link[rel=preload]
+- enabling async CSS loading in browsers that do not support rel=preload
+- applying rel preload css once loaded, whether supported or not.
+*/ -->
+<script>
+    (function (w) {
+        'use strict'
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function () {}
+        }
+        // define on the loadCSS obj
+        var rp = (loadCSS.relpreload = {})
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function () {
+            var ret
+            try {
+                ret = w.document.createElement('link').relList.supports('preload')
+            } catch (e) {
+                ret = false
+            }
+            return function () {
+                return ret
+            }
+        })()
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function (link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || 'all'
+
+            function enableStylesheet() {
+                link.media = finalMedia
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener('load', enableStylesheet)
+            } else if (link.attachEvent) {
+                link.attachEvent('onload', enableStylesheet)
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function () {
+                link.rel = 'stylesheet'
+                link.media = 'only x'
+            })
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000)
+        }
+
+        // loop through link elements in DOM
+        rp.poly = function () {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return
+            }
+            var links = w.document.getElementsByTagName('link')
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i]
+                // qualify links to those with rel=preload and as=style attrs
+                if (
+                    link.rel === 'preload' &&
+                    link.getAttribute('as') === 'style' &&
+                    !link.getAttribute('data-loadcss')
+                ) {
+                    // prevent rerunning on link
+                    link.setAttribute('data-loadcss', true)
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link)
+                }
+            }
+        }
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly()
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500)
+            if (w.addEventListener) {
+                w.addEventListener('load', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            } else if (w.attachEvent) {
+                w.attachEvent('onload', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            }
+        }
+
+        // commonjs
+        if (typeof exports !== 'undefined') {
+            exports.loadCSS = loadCSS
+        } else {
+            w.loadCSS = loadCSS
+        }
+    })(typeof global !== 'undefined' ? global : this)
+</script>
+
+    <style type="text/css">
+    @font-face {
+        font-family: 'Oswald-Regular';
+        src: url("/secondPages/font/Oswald-Regular.ttf");
+    }
+
+    body {
+        margin: 0;
+    }
+
+    header,
+    footer,
+    .footer-fixed-btn,
+    .sidebar,
+    .container,
+    .site-intro-meta,
+    .toc-wrapper {
+        display: none;
+    }
+
+    .site-intro {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        /* height: 50vh; */
+        overflow: hidden;
+    }
+
+    .site-intro-placeholder {
+        position: absolute;
+        z-index: -2;
+        top: 0;
+        left: 0;
+        width: calc(100% + 300px);
+        height: 100%;
+        background: repeating-linear-gradient(
+            -45deg,
+            #444 0,
+            #444 80px,
+            #333 80px,
+            #333 160px
+        );
+        background-position: center center;
+        transform: translate3d(-226px, 0, 0);
+        animation: gradient-move 2.5s ease-out 0s infinite;
+    }
+
+    @keyframes gradient-move {
+        0% {
+            transform: translate3d(-226px, 0, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+</style>
+
+    <link id="stylesheet-fancybox" rel="preload" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-base" rel="preload" href="/secondPages/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-mobile" rel="preload" href="/secondPages/css/mobile.css" as="style" onload="this.onload=null;this.rel='stylesheet';this.media='screen and (max-width: 960px)'">
+    <link id="stylesheet-theme-dark" rel="preload" href="/secondPages/css/dark.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" as="script">
+    <link rel="preload" href="/secondPages/scripts/main.js" as="script">
+    <link rel="preload" href="/secondPages/font/Oswald-Regular.ttf" as="font" crossorigin>
+    <link rel="preload" href="https://at.alicdn.com/t/font_327081_1dta1rlogw17zaor.woff" as="font" crossorigin>
+    <!-- algolia -->
+    <!-- 百度统计  -->
+    <!-- 谷歌统计  -->
+    <!-- Google tag (gtag.js) -->
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script type="text/javascript">
+        if (typeof window.$ == undefined) {
+            console.warn('jquery load from jsdelivr failed, will load local script')
+            document.write('<script src="/secondPages/lib/jquery.min.js" />')
+        }
+    </script>
+        <body class="post-body">
+        <!-- header -->
+        <header class="header header-mobile">
+    <!-- top read progress line -->
+    <div class="header-element">
+        <div class="read-progress read-progress-feature"></div>
+    </div>
+    <!-- sidebar menu button -->
+    <div class="header-element">
+        <div class="header-sidebar-menu">
+            <div style="padding-left: 1px;">&#xe775;</div>
+        </div>
+    </div>
+    <!-- header actions -->
+    <div class="header-actions">
+        <!-- theme mode switch button -->
+        <span class="header-theme-btn header-element">
+            <i class="fas fa-adjust"></i>
+        </span>
+        <!-- back to home page text -->
+        <span class="home-link header-element">
+            <a href="/secondPages/">secondPages</a>
+        </span>
+    </div>
+    <!-- toggle banner -->
+    <div class="banner">
+        <div class="blog-title header-element">
+            <a href="/secondPages/">secondPages</a>
+        </div>
+        <div class="post-title header-element">
+            <a href="#" class="post-name">2023 年度回顧</a>
+        </div>
+    </div>
+</header>
+
+        <!-- fixed footer -->
+        <footer class="footer-fixed">
+    <!-- donate button -->
+
+    <!-- back to top button -->
+    <div class="footer-fixed-btn footer-fixed-btn--hidden back-top">
+        <div>&#xe639;</div>
+    </div>
+</footer>
+
+        <!-- wrapper -->
+        <div class="wrapper">
+            <div class="site-intro" style="    height:50vh;
+">
+    <!-- 主页  -->
+    <!-- 404页  -->
+    <div class="site-intro-placeholder"></div>
+    <div class="site-intro-img" style="background-image: url(/secondPages/intro/post-bg.jpg)"></div>
+    <div class="site-intro-meta">
+        <!-- 标题  -->
+        <h1 class="intro-title">
+            <!-- 主页  -->
+                2023 年度回顧
+            <!-- 404 -->
+        </h1>
+        <!-- 副标题 -->
+        <p class="intro-subtitle">
+            <!-- 主页副标题  -->
+            <!-- 404 -->
+        </p>
+        <!-- 文章页 meta -->
+            <div class="post-intros">
+                <!-- 文章页标签  -->
+                    <div class="post-intro-tags" >
+</div>
+
+                <!-- 文章字数统计 -->
+                    <div class="post-intro-read">
+                        <span>Word count: <span class="post-count word-count">2.4k</span>Reading time: <span class="post-count reading-time">8 min</span></span>
+                    </div>
+                <div class="post-intro-meta">
+                    <!-- 撰写日期 -->
+                    <span class="iconfont-archer post-intro-calander">&#xe676;</span>
+                    <span class="post-intro-time">2023/12/28</span>
+                    <!-- busuanzi -->
+                        <span id="busuanzi_container_page_pv" class="busuanzi-pv">
+                            <span class="iconfont-archer post-intro-busuanzi">&#xe602;</span>
+                            <span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    <!-- 文章分享 -->
+                    <span class="share-wrapper">
+                        <span class="iconfont-archer share-icon">&#xe71d;</span>
+                        <span class="share-text">Share</span>
+                        <ul class="share-list">
+                            <li class="iconfont-archer share-qr" data-type="qr">&#xe75b;
+                                <div class="share-qrcode"></div>
+                            </li>
+                            <li class="iconfont-archer" data-type="weibo">&#xe619;</li>
+                            <li class="iconfont-archer" data-type="qzone">&#xe62e;</li>
+                            <li class="iconfont-archer" data-type="twitter">&#xe634;</li>
+                            <li class="iconfont-archer" data-type="facebook">&#xe67a;</li>
+                        </ul>
+                    </span>
+                </div>
+            </div>
+    </div>
+</div>
+
+            <script>
+  // get user agent
+  function getBrowserVersions() {
+    var u = window.navigator.userAgent
+    return {
+      userAgent: u,
+      trident: u.indexOf('Trident') > -1, //IE内核
+      presto: u.indexOf('Presto') > -1, //opera内核
+      webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+      gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+      mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
+      ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+      android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+      iPhone: u.indexOf('iPhone') > -1 || u.indexOf('Mac') > -1, //是否为iPhone或者安卓QQ浏览器
+      iPad: u.indexOf('iPad') > -1, //是否为iPad
+      webApp: u.indexOf('Safari') == -1, //是否为web应用程序，没有头部与底部
+      weixin: u.indexOf('MicroMessenger') == -1, //是否为微信浏览器
+      uc: u.indexOf('UCBrowser') > -1, //是否为android下的UC浏览器
+    }
+  }
+  var browser = {
+    versions: getBrowserVersions(),
+  }
+  console.log('userAgent: ' + browser.versions.userAgent)
+
+  // callback
+  function fontLoaded() {
+    console.log('font loaded')
+    if (document.getElementsByClassName('site-intro-meta')) {
+      document
+        .getElementsByClassName('intro-title')[0]
+        .classList.add('intro-fade-in')
+      document
+        .getElementsByClassName('intro-subtitle')[0]
+        .classList.add('intro-fade-in')
+      var postIntros = document.getElementsByClassName('post-intros')[0]
+      if (postIntros) {
+        postIntros.classList.add('post-fade-in')
+      }
+    }
+  }
+
+  // UC不支持跨域，所以直接显示
+  function asyncCb() {
+    if (browser.versions.uc) {
+      console.log('UCBrowser')
+      fontLoaded()
+    } else {
+      WebFont.load({
+        custom: {
+          families: ['Oswald-Regular'],
+        },
+        loading: function () {
+          // 所有字体开始加载
+          // console.log('font loading');
+        },
+        active: function () {
+          // 所有字体已渲染
+          fontLoaded()
+        },
+        inactive: function () {
+          // 字体预加载失败，无效字体或浏览器不支持加载
+          console.log('inactive: timeout')
+          fontLoaded()
+        },
+        timeout: 5000, // Set the timeout to two seconds
+      })
+    }
+  }
+
+  function asyncErr() {
+    console.warn('script load from CDN failed, will load local script')
+  }
+
+  // load webfont-loader async, and add callback function
+  function async(u, cb, err) {
+    var d = document,
+      t = 'script',
+      o = d.createElement(t),
+      s = d.getElementsByTagName(t)[0]
+    o.src = u
+    if (cb) {
+      o.addEventListener(
+        'load',
+        function (e) {
+          cb(null, e)
+        },
+        false
+      )
+    }
+    if (err) {
+      o.addEventListener(
+        'error',
+        function (e) {
+          err(null, e)
+        },
+        false
+      )
+    }
+    s.parentNode.insertBefore(o, s)
+  }
+
+  var asyncLoadWithFallBack = function (arr, success, reject) {
+    var currReject = function () {
+      reject()
+      arr.shift()
+      if (arr.length) async(arr[0], success, currReject)
+    }
+
+    async(arr[0], success, currReject)
+  }
+
+  asyncLoadWithFallBack(
+    [
+      'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js',
+      'https://cdn.bootcss.com/webfont/1.6.28/webfontloader.js',
+      "/secondPages/lib/webfontloader.min.js",
+    ],
+    asyncCb,
+    asyncErr
+  )
+</script>
+
+            <img class="loading" src="/secondPages/assets/loading.svg" style="display: block; margin: 6rem auto 0 auto; width: 6rem; height: 6rem;" alt="loading">
+            <div class="container container-unloaded">
+                <main class="main post-page">
+    <article class="article-entry">
+        <p>今年真的發生了好多事</p>
+
+
+<span id="more"></span>
+
+
+<hr />
+<h2 id="升學">升學</h2>
+<h3 id="學測-113---114">學測 (1/13 - 1/14)</h3>
+<p>學測前一直覺得英文很可怕，好像還被老師說英文作文退步很多（？</p>
+<p>所以大部分的時間都在練英文手寫跟背單字</p>
+<p>不過面對學測好像沒有像會考一樣緊張，就連考試當天好像也還好，考完數學想說應該很穩，難題都有寫對，結果沒忍住去對了一下答案發現錯了一堆簡單題，心態小小炸，但還是覺得會有
+15 級分。</p>
+<p>自然雖然有不少題不是很確定，但也覺得自己會有 15。</p>
+<p>結論就是自我感覺太良好了。</p>
+<h3 id="成績公布-223">成績公布 (2/23)</h3>
+<p>記得睡醒的時候成績已經寄來了，除了英文 15 之外，其他都 14。
+看到的時候多少還是有點難過吧，畢竟台大資工的數學要 15
+好像已經是一種定理了，不過看到英文 15 還蠻驚喜的哈哈哈。</p>
+<p>原本以為邱的數學少我一分，結果他竟然裝弱裝了一整個月，高我一分，也高我一級分。
+走心了走心了...</p>
+<h3 id="一階放榜-330">一階放榜 (3/30)</h3>
+<p>最後一階過了台清交的資工，青椒是一般組，台大是 APCS 組。
+其實這時候就決定了就算沒上台大也不分科，一方面是因為交大也不錯，但主因應該是我的選修物化根本沒讀哈哈哈。</p>
+<h3 id="準備備審和二階筆試-4-6-月">準備備審和二階筆試 (4-6 月)</h3>
+<h4 id="備審">備審</h4>
+<p>準備備審的過程中，我比較喜歡的部分是寫就讀動機那種的，比較討厭的是找出自己以前做的事然後說自己很棒。</p>
+<p>感覺在寫就讀動機的時候能讓自己好好想想是不是真的想讀這個系，也能想像一下大學的生活甚至是未來的工作等等。
+但學習歷程就很討厭了，回想以前的事很難不寫自己有哪裡哪裡做得不好，但寫這些東東就會被輔導老師退貨，最後只能把沒有做的很好甚至很後悔的事寫得很正面。</p>
+<p>不過排版跟選好看的字體還是蠻舒壓的啦哈哈哈哈。</p>
+<h4 id="二階筆試">二階筆試</h4>
+<p>有興趣的人可以去看我在這個 blog 寫的一些考古題解。</p>
+<p>一開始寫考古的時候真的挫折到爆掉，根本看三題有五題都不會寫，而且很多連題解都看不懂，不過大概過了一兩個禮拜這種情況就明顯改善了，所謂的改善就是就算很多都不會寫也不會特別挫折（？</p>
+<p>我覺得，數學這種東東最重要的就是不要自己嚇自己，如果一開始就覺得這題一定很難那八成就做不出來了。
+我後來都抱持著挑戰的心情來寫這些題目，有做出來就很棒，沒做出來就當欣賞哈哈哈哈，反正當你欣賞的題目夠多了，就可以拿到大概五成的分數了（吧</p>
+<p>總的來說，我覺得在準備二階數學筆試的時間，無論是心態或思考能力都有不小的進步。</p>
+<h3 id="二階成績公布-530">二階成績公布 (5/30)</h3>
+<p>公佈那天好像跟學測成績差不多的情況，一半驚嚇一半驚喜哈哈哈哈。</p>
+<p>我一直以為我的優勢會是備審，畢竟有選訓加持，但結果備審根本超爛，連 90
+都沒有，但筆試意外的有 60，周圍的人大部分都比我低，連 Dcard
+上有個統計成績的地方都沒看到筆試比我高的哈哈哈哈，喔但我後來發現有個科學班的比我高五分。</p>
+<p>備審不高的原因感覺有很多可能，但我交大的備審又蠻高的，而且交大的備審甚至是台大的子集，窩不資道...</p>
+<p>成績公佈後，我就很後悔數學沒
+15，因為一般組的筆試比例比較高，不過現在想想，如果我數學
+15，說不定就不會這麼認真的準備二階。</p>
+<h3 id="放榜佐畢業典禮-65">放榜佐畢業典禮 (6/5)</h3>
+<p>從公佈成績到放榜，我每天都跟自己說應該不會上啦，但還是會期待奇蹟發生。</p>
+<p>畢典那天好像在頒了勤學獎之後台大就放榜了，一堆人都在查榜單超好笑。</p>
+<p>因為資工系的榜單在最後，所以我滑超久的，而且手還一直抖，最後才看到「備取第五名，經本校聯合分發後遞補為正取」，翻成白話文就是全系最後一名錄取的意思。</p>
+<p>剛看到的時候心臟跳超快，也超級無敵開心的，有種如釋重負的感覺，明明前幾天就正取交大了哈哈哈哈。</p>
+<h3 id="小結">小結</h3>
+<p>基本上在台灣的升學之路到這邊就告一段落了，研究所順利的話應該會出國。</p>
+<p>雖然在現行的體制下我應該算是有優勢的族群，畢竟從國中開始就一直在很棒（或最棒?）的教育環境，也從來不需要擔心錢的問題，但我感覺這個制度還有許多需要改進的地方。</p>
+<p>最明顯的就是大部分人在學測成績出來前根本不知道自己要選什麼系，要不是我半放飛成績的關係，大概也沒有時間去探索自己喜歡什麼。</p>
+<p>除此之外還有國文英文只有一次機會的神秘機制等等。</p>
+<p>不過我也沒能力改變什麼，希望明年的新總統跟新政府可以好好想想怎麼解決這些問題。</p>
+<h2 id="競程">競程</h2>
+<h3 id="初選-35">初選 (3/5)</h3>
+<p>自從沒進校隊，就沒什麼機會靠競賽升學了，不過因為考完學測了，所以初選前後一共請了
+6 個禮拜的公假來練習哈哈哈哈，導致我高三下的成績校排 90 幾趴。</p>
+<p>初選當天好像比學測還緊張（？</p>
+<p>細節有點不記得了，我只記得一開始一個小時我一分都沒拿到，然後後面拿了好多分就進了（？</p>
+<p>反正也算是給自已三年的努力一個交代了吧。</p>
+<h3 id="選訓-313---325">選訓 (3/13 - 3/25)</h3>
+<p>這兩週的選訓讓我知道，我好像沒有這麼喜歡競程。</p>
+<p>跟其他人比，我好像就只是 ”覺得有趣“
+而已，不過多認識自己也不是什麼壞事。</p>
+<p>但比較可惜的是二模沒打好，感覺得失心有點重了，所以反而沒有好好發揮實力，不過如果我進二階好像也不一定能保送台大就是了。</p>
+<h3 id="icpc-taoyuan-regional-1021">ICPC Taoyuan Regional (10/21)</h3>
+<p>其實前面還有幾場啦，台大校內的那場我覺得題目出得最好但我都不會寫，TOPC
+我只記得打很爛但還是晉級了。</p>
+<p>這場比賽的題目非常詭異，最後大概有 20 隊同分（？</p>
+<p>但我印象比較深刻的是，坐我們旁邊那隊，他們好像是銅牌（ICPC
+的每種牌都會有很多隊，比如說金牌是 10 隊，銀牌 20
+之類的），在知道他們得獎的時候，有一個人還很激動的跳起來說四年的努力都值得了。</p>
+<p>雖然不確定他說的四年是不是指大學四年，但我只是覺得很震撼，原來就算是比同一場比賽的人，面對的世界也會差這麼多。</p>
+<p>那天比完賽後，我只覺得寫了一堆閱讀測驗，然後連金牌都沒拿到，還在跟邱和莊抱怨說明年不想比了，但看到別人這麼認真的面對這場比賽，總覺得有點小慚愧。</p>
+<p>所以給自己訂了一個目標是大二前 CF
+上紅，不過看起來是達不到了哈哈哈。</p>
+<p>不過我確實還在考慮明年要不要打
+ICPC，主要不想打的原因是我們也打不進台大前 6 啊啊啊啊。</p>
+<p>就算超強學長姐畢業了也會有超強學弟妹進來壓著我們打QQQ。</p>
+<h3 id="小結-1">小結</h3>
+<p>未來競程應該會變成一種休閒或頭腦運動吧，感覺大腦不多用真的會變笨...</p>
+<h2 id="賺錢">賺錢</h2>
+<p>從暑假開始接了一些家教，基本上不要亂花錢的話就不會餓死，但我會亂花錢。</p>
+<p>然後想說可以投資看看，結果投出去就拿不回來了哈哈哈，反正不要賣掉就不算賠錢嗯嗯嗯。</p>
+<h2 id="大學的第一個學期">大學的第一個學期</h2>
+<p>感覺微積分要再多加油，然後體育沒有 A+
+真的是很討厭，為什麼會有平時成績 20% 這種鬼東西，那到底是哪來的...</p>
+<p>算了，反正本來就拿不到書卷獎，不要太難看就好，下學期希望可以多修一些硬課，不然現在真的很不像資工系的學生。</p>
+<p>喔對了，我寒假想開始做一個專案，但我也沒想好主題，目前的方向是一個可以幫助國高中生學習或練習數學的網站，如果有人有酷想法或想一起做的歡迎聯絡我。</p>
+<h2 id="其他的一些事">其他的一些事</h2>
+<ul>
+<li><p>恭喜女朋友大人在唸了一堆書後成功考進了要唸很多堆書的地方。</p></li>
+<li><p>邱趕快去輔系不要再拖了。</p></li>
+</ul>
+
+    </article>
+    <!-- license -->
+        <div class="license-wrapper">
+            <p>Author：<a href="https://pp1457.github.io/secondPages">Paul_Liao</a>
+            <p>Link：<a href="https://pp1457.github.io/secondPages/2023/12/28/2023-review/">https://pp1457.github.io/secondPages/2023/12/28/2023-review/</a>
+            <p>Publish date：<a href="https://pp1457.github.io/secondPages/2023/12/28/2023-review/">December 28th 2023, 9:49:35 pm</a>
+            <p>Update date：<a href="https://pp1457.github.io/secondPages/2023/12/28/2023-review/">December 27th 2026, 11:44:59 am</a>
+            <p>License：本文采用<a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可</p>
+        </div>
+    <!-- paginator -->
+    <ul class="post-paginator">
+        <li class="next">
+                <div class="nextSlogan">Next Post</div>
+                <a href="/secondPages/2026/12/27/2026-review/" title="2026 年度回顧">
+                    <div class="nextTitle">2026 年度回顧</div>
+                </a>
+        </li>
+        <li class="previous">
+                <div class="prevSlogan">Previous Post</div>
+                <a href="/secondPages/2023/10/03/ntu-first-month/" title="大學生活的第一個月">
+                    <div class="prevTitle">大學生活的第一個月</div>
+                </a>
+        </li>
+    </ul>
+    <!-- comment -->
+        <div class="post-comment">
+            <!-- 来必力 City 版安装代码 -->
+
+            
+            
+            
+            <!-- utteranc评论 -->
+
+            <!-- partial('_partial/comment/changyan') -->
+            <!--PC版-->
+
+            
+            
+            
+        </div>
+    <!-- timeliness note -->
+    <!-- idea from: https://hexo.fluid-dev.com/posts/hexo-injector/#%E6%96%87%E7%AB%A0%E6%97%B6%E6%95%88%E6%80%A7%E6%8F%90%E7%A4%BA -->
+    <!-- Mathjax -->
+</main>
+
+                <!-- profile -->
+            </div>
+            <footer class="footer footer-unloaded">
+    <!-- social  -->
+        <div class="social">
+                            <a href="mailto:liaoyunyang0815@gmail.com" class="iconfont-archer email" title="email" ></a>
+                <a href="//github.com/pp1457" class="iconfont-archer github" target="_blank" title="github"></a>
+                <a href="//www.facebook.com/paul.liao.184/" class="iconfont-archer facebook" target="_blank" title="facebook"></a>
+
+        </div>
+    <!-- powered by Hexo  -->
+    <div class="copyright">
+        <span id="hexo-power">Powered by <a href="https://hexo.io/" target="_blank">Hexo</a></span><span class="iconfont-archer power">&#xe635;</span><span id="theme-info">theme <a href="https://github.com/fi3ework/hexo-theme-archer" target="_blank">Archer</a></span>
+    </div>
+    <!-- website approve for Chinese user -->
+    <!-- 不蒜子  -->
+        <div class="busuanzi-container">
+                <span id="busuanzi_container_site_pv">PV: <span id="busuanzi_value_site_pv"></span> :)</span>
+        </div>
+</footer>
+
+        </div>
+        <!-- toc -->
+            <div class="toc-wrapper toc-wrapper-loding" style=    top:50vh;
+>
+                <div class="toc-catalog">
+                    <span class="iconfont-archer catalog-icon">&#xe613;</span><span>CATALOG</span>
+                </div>
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%87%E5%AD%B8"><span class="toc-number">1.</span> <span class="toc-text">升學</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%B8%E6%B8%AC-113---114"><span class="toc-number">1.1.</span> <span class="toc-text">學測 (1&#x2F;13 - 1&#x2F;14)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%90%E7%B8%BE%E5%85%AC%E5%B8%83-223"><span class="toc-number">1.2.</span> <span class="toc-text">成績公布 (2&#x2F;23)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E9%9A%8E%E6%94%BE%E6%A6%9C-330"><span class="toc-number">1.3.</span> <span class="toc-text">一階放榜 (3&#x2F;30)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BA%96%E5%82%99%E5%82%99%E5%AF%A9%E5%92%8C%E4%BA%8C%E9%9A%8E%E7%AD%86%E8%A9%A6-4-6-%E6%9C%88"><span class="toc-number">1.4.</span> <span class="toc-text">準備備審和二階筆試 (4-6 月)</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%82%99%E5%AF%A9"><span class="toc-number">1.4.1.</span> <span class="toc-text">備審</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E9%9A%8E%E7%AD%86%E8%A9%A6"><span class="toc-number">1.4.2.</span> <span class="toc-text">二階筆試</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%E9%9A%8E%E6%88%90%E7%B8%BE%E5%85%AC%E5%B8%83-530"><span class="toc-number">1.5.</span> <span class="toc-text">二階成績公布 (5&#x2F;30)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%94%BE%E6%A6%9C%E4%BD%90%E7%95%A2%E6%A5%AD%E5%85%B8%E7%A6%AE-65"><span class="toc-number">1.6.</span> <span class="toc-text">放榜佐畢業典禮 (6&#x2F;5)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%8F%E7%B5%90"><span class="toc-number">1.7.</span> <span class="toc-text">小結</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%B6%E7%A8%8B"><span class="toc-number">2.</span> <span class="toc-text">競程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9D%E9%81%B8-35"><span class="toc-number">2.1.</span> <span class="toc-text">初選 (3&#x2F;5)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%81%B8%E8%A8%93-313---325"><span class="toc-number">2.2.</span> <span class="toc-text">選訓 (3&#x2F;13 - 3&#x2F;25)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#icpc-taoyuan-regional-1021"><span class="toc-number">2.3.</span> <span class="toc-text">ICPC Taoyuan Regional (10&#x2F;21)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%B0%8F%E7%B5%90-1"><span class="toc-number">2.4.</span> <span class="toc-text">小結</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B3%BA%E9%8C%A2"><span class="toc-number">3.</span> <span class="toc-text">賺錢</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%AD%B8%E7%9A%84%E7%AC%AC%E4%B8%80%E5%80%8B%E5%AD%B8%E6%9C%9F"><span class="toc-number">4.</span> <span class="toc-text">大學的第一個學期</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E7%9A%84%E4%B8%80%E4%BA%9B%E4%BA%8B"><span class="toc-number">5.</span> <span class="toc-text">其他的一些事</span></a></li></ol>
+            </div>
+        <!-- sidebar -->
+        <div class="sidebar sidebar-hide">
+    <ul class="sidebar-tabs sidebar-tabs-active-0">
+        <li class="sidebar-tab-archives"><span class="iconfont-archer">&#xe67d;</span><span class="tab-name">Archive</span></li>
+        <li class="sidebar-tab-tags"><span class="iconfont-archer">&#xe61b;</span><span class="tab-name">Tag</span></li>
+        <li class="sidebar-tab-categories"><span class="iconfont-archer">&#xe666;</span><span class="tab-name">Cate</span></li>
+    </ul>
+    <div class="sidebar-content sidebar-content-show-archive">
+        <div class="sidebar-panel-archives">
+    <!-- 在 ejs 中将 archive 按照时间排序 -->
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    <div class="total-and-search">
+        <div class="total-archive">
+        Total : 11
+        </div>
+        <!-- search  -->
+    </div>
+    <div class="post-archive">
+            <div class="archive-year"> 2026 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/27</span>
+            <a class="archive-post-title" href="/secondPages/2026/12/27/2026-review/">2026 年度回顧</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2023 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/28</span>
+            <a class="archive-post-title" href="/secondPages/2023/12/28/2023-review/">2023 年度回顧</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/03</span>
+            <a class="archive-post-title" href="/secondPages/2023/10/03/ntu-first-month/">大學生活的第一個月</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/05</span>
+            <a class="archive-post-title" href="/secondPages/2023/06/05/ntu-csie-1/">上台大了</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/29</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/29/codeforces-875-div1/">Codeforces Round 875 Div.1</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/24</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/24/cp-1/">競程好難 - JOISC 2022 Day4 Reconstruction Project</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/15</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/15/math-2/">數學好難 - 2</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/14</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/14/ntu-csie-2015/">NTU CSIE 2015 2!</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/13</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/13/math-1/">數學好難 - 1</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/08</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/08/ntu-csie-2016/">NTU CSIE 2016 2!</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/06</span>
+            <a class="archive-post-title" href="/secondPages/2023/05/06/hello-blog/">Hello Blog</a>
+        </li>
+            </ul>
+    </div>
+</div>
+
+        <div class="sidebar-panel-tags">
+    <div class="sidebar-tags-name">
+            <span class="sidebar-tag-name" data-tags="Algorithm">
+                <span class="iconfont-archer">&#xe606;</span>
+                Algorithm
+            </span>
+            <span class="sidebar-tag-name" data-tags="Codeforces">
+                <span class="iconfont-archer">&#xe606;</span>
+                Codeforces
+            </span>
+            <span class="sidebar-tag-name" data-tags="Math">
+                <span class="iconfont-archer">&#xe606;</span>
+                Math
+            </span>
+            <span class="sidebar-tag-name" data-tags="NTU">
+                <span class="iconfont-archer">&#xe606;</span>
+                NTU
+            </span>
+    </div>
+    <div class="iconfont-archer sidebar-tags-empty">&#xe678;</div>
+    <div class="tag-load-fail" style="display: none; color: #ccc; font-size: 0.6rem;">
+        缺失模块，请参考主题文档进行安装配置：https://github.com/fi3ework/hexo-theme-archer#%E5%AE%89%E8%A3%85%E4%B8%BB%E9%A2%98
+    </div> 
+    <div class="sidebar-tags-list"></div>
+</div>
+
+        <div class="sidebar-panel-categories">
+    <div class="sidebar-categories-name">
+        <span class="sidebar-category-name" data-categories="年度回顧">
+            <span class="iconfont-archer">&#xe60a;</span>
+            年度回顧
+        </span>
+        <span class="sidebar-category-name" data-categories="Algorithm Contest">
+            <span class="iconfont-archer">&#xe60a;</span>
+            Algorithm Contest
+        </span>
+        <span class="sidebar-category-name" data-categories="好難">
+            <span class="iconfont-archer">&#xe60a;</span>
+            好難
+        </span>
+        <span class="sidebar-category-name" data-categories="雜談">
+            <span class="iconfont-archer">&#xe60a;</span>
+            雜談
+        </span>
+        <span class="sidebar-category-name" data-categories="NTU CSIE 2!">
+            <span class="iconfont-archer">&#xe60a;</span>
+            NTU CSIE 2!
+        </span>
+    </div>
+    <div class="iconfont-archer sidebar-categories-empty">&#xe678;</div>
+    <div class="sidebar-categories-list"></div>
+</div>
+
+    </div>
+</div>
+
+        <!-- site-meta -->
+        <script>
+    var siteMetaRoot = "/secondPages/"
+    if (siteMetaRoot === "undefined") {
+        siteMetaRoot = '/'
+    }
+    var siteMeta = {
+        url: "https://pp1457.github.io/secondPages",
+        root: siteMetaRoot,
+        author: "Paul_Liao"
+    }
+</script>
+
+        <!-- import experimental options here -->
+        <!-- Custom Font -->
+
+        <!-- main func -->
+        <script src="/secondPages/scripts/main.js"></script>
+        <!-- fancybox -->
+        <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js" onload="window.Fancybox.bind('[data-fancybox]')" defer></script>
+        <!-- algolia -->
+        <!-- busuanzi -->
+            <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+        <!-- async load share.js -->
+            <script src="/secondPages/scripts/share.js" async></script>
+        <!-- mermaid -->
+    </body>
+</html>
