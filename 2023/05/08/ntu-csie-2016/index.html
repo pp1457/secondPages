@@ -18,7 +18,7 @@
 <meta property="og:description" content="溫馨提醒，這篇我不會用 spoiler，如果不想被暴雷，可以先逃跑">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2023-05-08T12:38:27.000Z">
-<meta property="article:modified_time" content="2026-12-27T03:44:59.761Z">
+<meta property="article:modified_time" content="2026-12-28T03:07:10.562Z">
 <meta property="article:author" content="Paul_Liao">
 <meta property="article:tag" content="Math">
 <meta name="twitter:card" content="summary">
@@ -287,7 +287,7 @@
 
                 <!-- 文章字数统计 -->
                     <div class="post-intro-read">
-                        <span>Word count: <span class="post-count word-count">832</span>Reading time: <span class="post-count reading-time">3 min</span></span>
+                        <span>Word count: <span class="post-count word-count">844</span>Reading time: <span class="post-count reading-time">3 min</span></span>
                     </div>
                 <div class="post-intro-meta">
                     <!-- 撰写日期 -->
@@ -431,103 +431,46 @@
             <div class="container container-unloaded">
                 <main class="main post-page">
     <article class="article-entry">
-        <p>溫馨提醒，這篇我不會用 spoiler，如果不想被暴雷，可以先逃跑
-
-
-<span id="more"></span>
-
-</p>
-<p><a
-target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/18vXlXlqkHyWFLXqLrtfVTSXqg75c2j9u">題目跟詳解</a>
-&lt;- 揍我</p>
-<h2 id="沒想出來的題目們">沒想出來的題目們</h2>
-<hr />
-<h3 id="第一題">第一題</h3>
-<blockquote>
-<p><span class="math inline">\(\sum_{k=1}^{\infty}(-1)^k
-\frac{1}{4k^2-1} = ?\)</span></p>
+        <p>溫馨提醒，這篇我不會用 spoiler，如果不想被暴雷，可以先逃跑   <span id="more"></span></p>
+<p><a target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/18vXlXlqkHyWFLXqLrtfVTSXqg75c2j9u">題目跟詳解</a> &lt;- 揍我</p>
+<h2 id="沒想出來的題目們"><a href="#沒想出來的題目們" class="headerlink" title="沒想出來的題目們"></a>沒想出來的題目們</h2><hr>
+<h3 id="第一題"><a href="#第一題" class="headerlink" title="第一題"></a>第一題</h3><blockquote>
+<p><span class="math inline">\(\sum_{k&#x3D;1}^{\infty}(-1)^k \frac{1}{4k^2-1} &#x3D; ?\)</span></p>
 </blockquote>
-<h4 id="思路">思路</h4>
-<p>這題應該會先觀察到 <span class="math inline">\(4k^2-1 =
-(2k+1)(2k-1)\)</span></p>
-<p>接下來要想到 <span class="math inline">\(\frac{1}{(a-1)(a+1)} =
-\frac{1}{2} (\frac{1}{a-1} - \frac{1}{a+1})\)</span></p>
-<p>化簡之後就會得到長得像 <span class="math inline">\(1 - \frac{1}{3} +
-\frac{1}{5} - \frac{1}{7} ...\)</span> 的東西</p>
+<h4 id="思路"><a href="#思路" class="headerlink" title="思路"></a>思路</h4><p>這題應該會先觀察到 <span class="math inline">\(4k^2-1 &#x3D; (2k+1)(2k-1)\)</span></p>
+<p>接下來要想到 <span class="math inline">\(\frac{1}{(a-1)(a+1)} &#x3D; \frac{1}{2} (\frac{1}{a-1} - \frac{1}{a+1})\)</span></p>
+<p>化簡之後就會得到長得像 <span class="math inline">\(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} ...\)</span> 的東西</p>
 <p>做到這邊，我就不會了</p>
-<h4 id="解答">解答</h4>
-<p>其實 <span class="math inline">\(1 - \frac{1}{3} + \frac{1}{5} -
-\frac{1}{7} ...\)</span> 就等於 <span
-class="math inline">\(\frac{\pi}{4}\)</span></p>
+<h4 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h4><p>其實 <span class="math inline">\(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} ...\)</span> 就等於 <span class="math inline">\(\frac{\pi}{4}\)</span></p>
 <p>雖然這大概不太可能想到，但我還是紀錄一下天才會怎麼想</p>
-<p>首先你要發現 <span class="math inline">\(x - \frac{x^3}{3} +
-\frac{x^5}{5}...\)</span> 是 <span class="math inline">\(1 - x^2 +
-x^4...\)</span> 的積分</p>
-<p>然後 <span class="math inline">\(1 - x^2 + x^4... =
-\frac{1}{1+x^2}\)</span>（這好像不太嚴謹，因為這只在 <span
-class="math inline">\(|x^2|&lt;1\)</span> 的時候成立）</p>
-<p>如果你是天才大概會知道 <span
-class="math inline">\(\frac{1}{1+x^2}\)</span> 是 <span
-class="math inline">\(arctan\)</span> 的微分</p>
-<p>所以實際上 <span class="math inline">\(x - \frac{x^3}{3} +
-\frac{x^5}{5}...\)</span> 就是 <span
-class="math inline">\(arctan\)</span></p>
-<p>然後把 <span class="math inline">\(1\)</span> 帶進去就會得到 <span
-class="math inline">\(\frac{\pi}{4}\)</span> 了。</p>
-<h4 id="心得">心得</h4>
-<p>最近覺得算數學真的是大型通靈現場，感覺只要想錯一步就找不出答案了<br />
-現在想題目都會提醒自己要先找到題目奇怪的地方、卡住的時候要檢查自己有什麼資訊
-但還是很容易想不到 QQ<br />
-說不定只能靠經驗來彌補自己的笨。</p>
-<hr />
-<h3 id="第二題">第二題</h3>
-<blockquote>
-<p><span class="math inline">\(\bigtriangleup ABC\)</span>, 已知 <span
-class="math inline">\((a − c)(\sin A + \sin C) = (a − b)\sin
-B\)</span><br />
-1. 求 <span class="math inline">\(\angle C =?\)</span><br />
-2. 求 <span class="math inline">\(\sin A \sin B\)</span> 的最大值</p>
+<p>首先你要發現 <span class="math inline">\(x - \frac{x^3}{3} + \frac{x^5}{5}...\)</span> 是 <span class="math inline">\(1 - x^2 + x^4...\)</span> 的積分</p>
+<p>然後 <span class="math inline">\(1 - x^2 + x^4... &#x3D; \frac{1}{1+x^2}\)</span>（這好像不太嚴謹，因為這只在 <span class="math inline">\(|x^2|&lt;1\)</span> 的時候成立）</p>
+<p>如果你是天才大概會知道 <span class="math inline">\(\frac{1}{1+x^2}\)</span> 是 <span class="math inline">\(arctan\)</span> 的微分</p>
+<p>所以實際上 <span class="math inline">\(x - \frac{x^3}{3} + \frac{x^5}{5}...\)</span> 就是 <span class="math inline">\(arctan\)</span></p>
+<p>然後把 <span class="math inline">\(1\)</span> 帶進去就會得到 <span class="math inline">\(\frac{\pi}{4}\)</span> 了。</p>
+<h4 id="心得"><a href="#心得" class="headerlink" title="心得"></a>心得</h4><p>最近覺得算數學真的是大型通靈現場，感覺只要想錯一步就找不出答案了<br>現在想題目都會提醒自己要先找到題目奇怪的地方、卡住的時候要檢查自己有什麼資訊 但還是很容易想不到 QQ<br>說不定只能靠經驗來彌補自己的笨。</p>
+<hr>
+<h3 id="第二題"><a href="#第二題" class="headerlink" title="第二題"></a>第二題</h3><blockquote>
+<p><span class="math inline">\(\bigtriangleup ABC\)</span>, 已知 <span class="math inline">\((a − c)(\sin A + \sin C) &#x3D; (a − b)\sin B\)</span><br>1. 求 <span class="math inline">\(\angle C &#x3D;?\)</span><br>2. 求 <span class="math inline">\(\sin A \sin B\)</span> 的最大值</p>
 </blockquote>
-<h4 id="思路-1">思路</h4>
-<p>這題我真的沒想法，用正弦定理亂做一通還是找不到路</p>
-<h4 id="解答-1">解答</h4>
-<p>哈哈想不到吧 ～ 這題就是正弦定理</p>
-<p>基本上就是把題目給的先變成 <span class="math inline">\((a-c)(a+c) =
-(a-b)b\)</span></p>
-<p>展開以後 <span class="math inline">\(a^2 - c^2 = ab -
-b^2\)</span></p>
+<h4 id="思路-1"><a href="#思路-1" class="headerlink" title="思路"></a>思路</h4><p>這題我真的沒想法，用正弦定理亂做一通還是找不到路</p>
+<h4 id="解答-1"><a href="#解答-1" class="headerlink" title="解答"></a>解答</h4><p>哈哈想不到吧 ～ 這題就是正弦定理</p>
+<p>基本上就是把題目給的先變成 <span class="math inline">\((a-c)(a+c) &#x3D; (a-b)b\)</span></p>
+<p>展開以後 <span class="math inline">\(a^2 - c^2 &#x3D; ab - b^2\)</span></p>
 <p>這時候有個重要的觀察是，這長得很像餘弦定理</p>
-<p>然後就做一做就可以算出 <span class="math inline">\(\angle C\)</span>
-是多少了。</p>
-<p>至於第二小題，要先想到 <span class="math inline">\(\sin A \sin B =
-\frac{1}{2} (\cos (A - B) - \cos (A + B))\)</span></p>
-<p>因為是三角形，所以 <span class="math inline">\(\cos (A+B) = -\cos
-C\)</span>，然後就可以算出答案了。</p>
-<h4 id="心得-1">心得</h4>
-<p>這題沒做出來沒主要是因為沒想到 <span class="math inline">\(\sin
-A\)</span> 正比於 <span class="math inline">\(a\)</span>，<br />
-但感覺餘弦的部分我大概也想不到，可能是對三角函數太不熟了，
-所以還是只能多練</p>
-<h3 id="第三題">第三題</h3>
-<blockquote>
-<p>過 <span class="math inline">\((1, 3)\)</span> 的動直線與圓 <span
-class="math inline">\(x^2+y^2=4\)</span> 的兩交點的兩切線交於 <span
-class="math inline">\(Q\)</span> 點<br />
-求動點 <span class="math inline">\(Q\)</span> 軌跡方程式</p>
+<p>然後就做一做就可以算出 <span class="math inline">\(\angle C\)</span> 是多少了。</p>
+<p>至於第二小題，要先想到 <span class="math inline">\(\sin A \sin B &#x3D; \frac{1}{2} (\cos (A - B) - \cos (A + B))\)</span></p>
+<p>因為是三角形，所以 <span class="math inline">\(\cos (A+B) &#x3D; -\cos C\)</span>，然後就可以算出答案了。</p>
+<h4 id="心得-1"><a href="#心得-1" class="headerlink" title="心得"></a>心得</h4><p>這題沒做出來沒主要是因為沒想到 <span class="math inline">\(\sin A\)</span> 正比於 <span class="math inline">\(a\)</span>，<br>但感覺餘弦的部分我大概也想不到，可能是對三角函數太不熟了， 所以還是只能多練</p>
+<h3 id="第三題"><a href="#第三題" class="headerlink" title="第三題"></a>第三題</h3><blockquote>
+<p>過 <span class="math inline">\((1, 3)\)</span> 的動直線與圓 <span class="math inline">\(x^2+y^2&#x3D;4\)</span> 的兩交點的兩切線交於 <span class="math inline">\(Q\)</span> 點<br>求動點 <span class="math inline">\(Q\)</span> 軌跡方程式</p>
 </blockquote>
-<h4 id="思路-2">思路</h4>
-<p>原本是想用切線和圓心會形成直角三角形的特性來做，但好像沒辦法。</p>
-<h4 id="解答-2">解答</h4>
-<p>這題的做法是先假設那兩個交點是 <span class="math inline">\((a_1,
-b_1)\)</span> , <span class="math inline">\((a_2, b_2)\)</span></p>
+<h4 id="思路-2"><a href="#思路-2" class="headerlink" title="思路"></a>思路</h4><p>原本是想用切線和圓心會形成直角三角形的特性來做，但好像沒辦法。</p>
+<h4 id="解答-2"><a href="#解答-2" class="headerlink" title="解答"></a>解答</h4><p>這題的做法是先假設那兩個交點是 <span class="math inline">\((a_1, b_1)\)</span> , <span class="math inline">\((a_2, b_2)\)</span></p>
 <p>算出切線後，用克拉瑪找到兩切線的交點（或是直接用算的）</p>
 <p>然後最後再利用三點共線的性質，算出軌跡方程式。</p>
-<h4 id="心得-2">心得</h4>
-<p>這題的精髓大概是假設座標和從三點共線的式子裡分離出切線的交點，<br />
-有時候不要直接用性質來假設好像會比較好算，<br />
-但感覺還是得通靈 ...</p>
-<h2 id="小結">小結</h2>
-<p>還是不會想數學，然後 blog 的 toc 好怪</p>
+<h4 id="心得-2"><a href="#心得-2" class="headerlink" title="心得"></a>心得</h4><p>這題的精髓大概是假設座標和從三點共線的式子裡分離出切線的交點，<br>有時候不要直接用性質來假設好像會比較好算，<br>但感覺還是得通靈 ...</p>
+<h2 id="小結"><a href="#小結" class="headerlink" title="小結"></a>小結</h2><p>還是不會想數學，然後 blog 的 toc 好怪</p>
 
     </article>
     <!-- license -->
@@ -535,7 +478,7 @@ b_1)\)</span> , <span class="math inline">\((a_2, b_2)\)</span></p>
             <p>Author：<a href="https://pp1457.github.io/secondPages">Paul_Liao</a>
             <p>Link：<a href="https://pp1457.github.io/secondPages/2023/05/08/ntu-csie-2016/">https://pp1457.github.io/secondPages/2023/05/08/ntu-csie-2016/</a>
             <p>Publish date：<a href="https://pp1457.github.io/secondPages/2023/05/08/ntu-csie-2016/">May 8th 2023, 8:38:27 pm</a>
-            <p>Update date：<a href="https://pp1457.github.io/secondPages/2023/05/08/ntu-csie-2016/">December 27th 2026, 11:44:59 am</a>
+            <p>Update date：<a href="https://pp1457.github.io/secondPages/2023/05/08/ntu-csie-2016/">December 28th 2026, 11:07:10 am</a>
             <p>License：This work is licensed under a <a rel="license noopener" target="_blank" href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International License</a>.</p>
         </div>
     <!-- paginator -->
@@ -572,6 +515,17 @@ b_1)\)</span> , <span class="math inline">\((a_2, b_2)\)</span></p>
     <!-- timeliness note -->
     <!-- idea from: https://hexo.fluid-dev.com/posts/hexo-injector/#%E6%96%87%E7%AB%A0%E6%97%B6%E6%95%88%E6%80%A7%E6%8F%90%E7%A4%BA -->
     <!-- Mathjax -->
+            <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.0/es5/tex-mml-chtml.js"></script>
+
 </main>
 
                 <!-- profile -->
@@ -713,21 +667,21 @@ b_1)\)</span> , <span class="math inline">\((a_2, b_2)\)</span></p>
 
         <div class="sidebar-panel-categories">
     <div class="sidebar-categories-name">
-        <span class="sidebar-category-name" data-categories="Algorithm Contest">
-            <span class="iconfont-archer">&#xe60a;</span>
-            Algorithm Contest
-        </span>
         <span class="sidebar-category-name" data-categories="年度回顧">
             <span class="iconfont-archer">&#xe60a;</span>
             年度回顧
         </span>
-        <span class="sidebar-category-name" data-categories="雜談">
+        <span class="sidebar-category-name" data-categories="Algorithm Contest">
             <span class="iconfont-archer">&#xe60a;</span>
-            雜談
+            Algorithm Contest
         </span>
         <span class="sidebar-category-name" data-categories="好難">
             <span class="iconfont-archer">&#xe60a;</span>
             好難
+        </span>
+        <span class="sidebar-category-name" data-categories="雜談">
+            <span class="iconfont-archer">&#xe60a;</span>
+            雜談
         </span>
         <span class="sidebar-category-name" data-categories="NTU CSIE 2!">
             <span class="iconfont-archer">&#xe60a;</span>
